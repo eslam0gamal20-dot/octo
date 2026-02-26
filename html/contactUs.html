@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Let’s Build Something Amazing</title>
+    <link rel="stylesheet" href="../css/ContactUs.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-container">
+    <div class="navbar">
+      <div class="container nav-content">
+
+        <div class="logo">
+          <img src="../images/logo.png" alt="">
+        </div>
+
+        <nav>
+          <a href="../html/index.html">Home</a>
+          <a href="../html/our-work.html">Our Work</a>
+          <a href="../html/Work.html">Our Process</a>
+          <a href="../html/about.html">About Us</a>
+        </nav>
+
+        <a href="../html/contactUs.html" class="btn outline ss">Contact Us</a>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+    <h1>LET'S BUILD<br> SOMETHING AMAZING <br>TOGETHER</h1>
+    <p>TELL US ABOUT YOUR PROJECT</p>
+</section>
+
+<section class="form-section">
+    <div class="form-container">
+
+        <div class="project-brief">
+            <h3>PROJECT BRIEF</h3>
+            <p>What are you building?</p>
+
+            <div class="options">
+                <div class="option">
+                    <span><img src="../images/pp.png" alt=""></span>
+                    <p>Mobile App</p>
+                </div>
+                <div class="option">
+                    <span><img src="../images/oo.png" alt=""></span>
+                    <p>Web App</p>
+                </div>
+                <div class="option">
+                    <span><img src="../images/ii.png" alt=""></span>
+                    <p>All Interfaces</p>
+                </div>
+            </div>
+        </div>
+
+       
+        <form id="projectForm">
+
+            <div class="row">
+                <div class="field ">
+                <label>Project Details</label>
+                <textarea name="Project Details" rows="7" required></textarea>
+                
+            </div>
+                <div class="field f">
+                    <label>First Name</label>
+                    <input type="text" name="First Name" required>
+                    
+                </div>
+                <div class="field ">
+                    <label>Last Name</label>
+                    <input type="text" name="Last Name" required>
+                    
+                </div>
+            </div>
+
+            <div class="field">
+                 <label>Phone Number</label>
+                <input type="tel" name="Phone" required>
+               
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="Email" required>
+                
+            </div>
+
+            
+
+            <button type="submit">Send Details ✈️</button>
+        </form>
+
+    </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-container">
+
+    <div class="footer-brand">
+      <h3 class="footer-head">Pixel Perfect</h3>
+      <p>Designing digital products with purpose.<br> Built for high performance and real results.</p>
+      <br>
+      <p class="mail">samuel@appsrus.ca</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="#">Home</a>
+      <a href="#">Our Work</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Services</h4>
+      <a href="#">UI/UX Design</a>
+      <a href="#">Web Development</a>
+      <a href="#">Mobile Apps</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Pixel Perfect. All rights reserved.</p>
+  </div>
+</footer>
+
+<div id="toast">Details Sent Successfully!</div>
+
+
+<script>
+document.getElementById("projectForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const data = new FormData(form);
+
+    fetch("https://formsubmit.co/ajax/samuel@appsrus.ca", {
+        method: "POST",
+        body: data
+    })
+    .then(response => response.json())
+    .then(result => {
+
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 3000);
+
+        form.reset();
+    })
+    .catch(error => {
+        alert("Something went wrong!");
+        console.log(error);
+    });
+});
+</script>
+
+</body>
+</html>
